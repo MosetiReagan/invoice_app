@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -24,7 +26,20 @@ jobs:
         run: flutter pub get --enforce-lockfile
 
       - name: Check Dart formatting
-        run: dart format --output=none --set-exit-if-changed test
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^0+$ ]]; then
+            mapfile -d '' dart_files < <(git ls-files -z -- '*.dart')
+          else
+            mapfile -d '' dart_files < <(git diff --name-only --diff-filter=ACMR -z "$BASE_SHA" "$GITHUB_SHA" -- '*.dart')
+          fi
+
+          if ((${#dart_files[@]} == 0)); then
+            echo "No Dart files changed; format check skipped."
+          else
+            dart format --output=none --set-exit-if-changed "${dart_files[@]}"
+          fi
 
       - name: Analyze Dart code
         run: flutter analyze --no-pub --no-fatal-infos
