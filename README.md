@@ -24,8 +24,8 @@ flutter test
 flutter run
 ```
 
-The checked-in widget test is still the generated counter example and does not
-cover SalesPro screens. Android release configuration currently uses the debug
+The unit tests cover product record serialization and language-provider
+notifications. They do not cover SalesPro screens or live Firebase operations. Android release configuration currently uses the debug
 signing key; set up a private release key before producing a distributable
 Android build. Do not commit signing keys or local Firebase credentials.
 
@@ -35,3 +35,19 @@ This repository has no production release qualification or device test results.
 The dependency set and native build files date from the original 2023 project;
 verify plugin and store requirements before preparing a release. There is no
 license file in this repository, so reuse rights have not been specified here.
+
+## Payment security
+
+The historical source contained gateway credential values. They have been
+removed from the current source, but previous Git revisions still contain
+them. Owners must revoke or rotate any real affected credentials with the
+payment providers; removing source values is not a credential rotation.
+
+The legacy online-payment flow is disabled. It passed gateway secrets to the
+mobile client and used client callbacks to grant subscriptions. Do not restore
+that flow or put private gateway secrets in this app, build-time defines or
+Firebase client-readable records. Implement authenticated server-side checkout
+and verify signed provider notifications on the server before granting access.
+Firebase rules must enforce access and subscription authorization independently
+of any mobile UI checks. No server payment service or rule qualification is
+included in this repository.
