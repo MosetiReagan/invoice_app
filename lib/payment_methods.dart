@@ -365,11 +365,6 @@ class _PaymentPageState extends State<PaymentPage> {
     }
   }
 
-  //Cash on Delivery Payment
-  _handleCashOnDelivery(String totalAmount, String currency) {
-    onSuccess;
-  }
-
   //Stripe Payment
   createPaymentIntent(String amount, String currency) async {
     try {
