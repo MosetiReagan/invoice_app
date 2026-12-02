@@ -69,6 +69,11 @@ class _PaymentPageState extends State<PaymentPage> {
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
               child: Column(
                 children: [
+                  if (!onlinePaymentsEnabled)
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text('Online payments are unavailable. Please contact support.'),
+                    ),
                   Material(
                     elevation: 0.0,
                     shape: RoundedRectangleBorder(
@@ -323,6 +328,12 @@ class _PaymentPageState extends State<PaymentPage> {
 
   //Handle Multiple Payment system
   _handlePayment(String totalAmount, String currency) {
+    if (!onlinePaymentsEnabled) {
+      EasyLoading.showError('Online payments are unavailable. Please contact support.');
+      widget.onError();
+      return;
+    }
+
     switch (whichPaymentIsChecked) {
       case 'Razorpay':
         // _handleRazorpayPayment(totalAmount, currency);
@@ -349,7 +360,8 @@ class _PaymentPageState extends State<PaymentPage> {
         PaytmConfig().generateTxnToken(widget.selectedPlan.offerPrice.toDouble(), DateTime.now().millisecondsSinceEpoch.toString());
         break;
       default:
-        _handlePaypalPayment(totalAmount, currency);
+        EasyLoading.showError('Please select an available payment method.');
+        widget.onError();
     }
   }
 

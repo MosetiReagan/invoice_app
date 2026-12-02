@@ -13,7 +13,6 @@ import 'package:nb_utils/nb_utils.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../Provider/homepage_image_provider.dart';
 import '../../Provider/profile_provider.dart';
-import '../../model/paypal_info_model.dart';
 import '../../subscription.dart';
 import '../Shimmers/home_screen_appbar_shimmer.dart';
 import '../subscription/package_screen.dart';
@@ -168,15 +167,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> getPaypalInfo() async {
-    DatabaseReference paypalRef = FirebaseDatabase.instance.ref('Admin Panel/Paypal Info');
-    final paypalData = await paypalRef.get();
-    PaypalInfoModel paypalInfoModel = PaypalInfoModel.fromJson(jsonDecode(jsonEncode(paypalData.value)));
-
-    paypalClientId = paypalInfoModel.paypalClientId;
-    paypalClientSecret = paypalInfoModel.paypalClientSecret;
-  }
-
   Future<void> getAllSubscriptionPlan() async {
     final ref = FirebaseDatabase.instance.ref().child('Admin Panel').child('Subscription Plan');
     ref.keepSynced(true);
@@ -204,7 +194,6 @@ class _HomeScreenState extends State<HomeScreen> {
     // TODO: implement initState
     super.initState();
     subscriptionRemainder();
-    getPaypalInfo();
     getAllSubscriptionPlan();
   }
 
