@@ -12,10 +12,10 @@ security rules. Client Firebase configuration is not an access-control boundary.
 
 ## Requirements and local development
 
-Use a Flutter SDK whose Dart version satisfies the range in `pubspec.yaml`
-(`>=2.12.0 <3.0.0`). The current declaration does not include Dart 3. Android
-and iOS builds also require their platform toolchains and the native setup for
-the bundled Flutter plugins.
+Use Flutter 3.13 or newer with Dart 3.1 or newer, within the SDK ranges in
+`pubspec.yaml`. These lower bounds match the checked-in dependency lockfile.
+Android and iOS builds also require their platform toolchains and the native
+setup for the bundled Flutter plugins.
 
 ```sh
 flutter pub get
